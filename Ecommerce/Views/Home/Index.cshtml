@@ -1,0 +1,43 @@
+﻿@{
+    ViewData["Title"] = "Home Page";
+}
+
+<div class="text-center py-5 bg-light rounded-3 border shadow-sm mb-5">
+    <div class="container py-5">
+        <h1 class="display-4 fw-bold">Elevate Your Shopping Experience</h1>
+        <p class="col-md-8 mx-auto fs-5 text-muted">Discover the latest trends and essential products all in one place. Quality you can trust, delivered to your doorstep.</p>
+
+        @if (User.Identity != null && User.Identity.IsAuthenticated)
+        {
+            <a class="btn btn-primary btn-lg px-5 mt-3 shadow" asp-controller="Products" asp-action="Index">Shop Now</a>
+        }
+        else
+        {
+            <div class="mt-4">
+                <a class="btn btn-primary btn-lg px-5 me-2 shadow" asp-controller="Account" asp-action="Register">Get Started</a>
+                <a class="btn btn-outline-secondary btn-lg px-5 shadow" asp-controller="Account" asp-action="Login">Sign In</a>
+            </div>
+        }
+    </div>
+</div>
+
+<div class="row text-center mt-5">
+    <div class="col-md-4">
+        <div class="card border-0 shadow-sm p-3">
+            <h3 class="h4">Fast Delivery</h3>
+            <p class="text-muted">Quick and reliable shipping to your location.</p>
+        </div>
+    </div>
+    <div class="col-md-4">
+        <div class="card border-0 shadow-sm p-3">
+            <h3 class="h4">Quality Support</h3>
+            <p class="text-muted">24/7 customer service at your disposal.</p>
+        </div>
+    </div>
+    <div class="col-md-4">
+        <div class="card border-0 shadow-sm p-3">
+            <h3 class="h4">Secure Payments</h3>
+            <p class="text-muted">Your transactions are safe with us.</p>
+        </div>
+    </div>
+</div>
